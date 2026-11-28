@@ -291,11 +291,15 @@ DIRECTION_HINTS = {
             # directional signal, and it collided with "normal" in "Strait of Hormuz traffic
             # returns to normal?" causing a permanent 1-1 tie -> neutral.
             r"supply shock", r"disruption", r"escalat", r"attack", r"strike",
-            r"conflict", r"war", r"sanction", r"blockade", r"closure", r"closed",
+            r"conflict", r"war", r"sanction", r"closure", r"closed",
+            # A blockade is a supply shock - but NOT when the question is about it being lifted.
+            r"blockade(?!.*\b(lifted|lift|ended|removed)\b)",
         ],
         "bearish": [
             r"ceasefire", r"peace", r"de-escalat", r"truce", r"normal", r"resume", r"open shipping",
             r"end of military operations",
+            # "Will ... the blockade of the Strait of Hormuz has been lifted?" -> supply returns.
+            r"blockade.*\b(lifted|lift|ended|removed)\b",
         ],
     },
     "higher_prob_escalation_means_long": {
@@ -310,12 +314,16 @@ DIRECTION_HINTS = {
     },
     "higher_prob_rate_cut_or_soft_landing_means_long_tlt": {
         "bullish": [
-            r"rate cut", r"cut rates", r"fed cut", r"dovish", r"soft landing", r"disinflation",
+            # "rate cut" must not fire on "Will NO Fed rate cuts happen?" (that is hawkish).
+            r"^(?!.*\bno (fed )?rate cuts?\b).*rate cut",
+            r"cut rates", r"fed cut", r"dovish", r"soft landing", r"disinflation",
             r"cooling inflation", r"lower yields", r"easing",
+            # Real Polymarket phrasing for cuts: "Will the Fed decrease interest rates by 25 bps".
+            r"decrease interest rates", r"lower interest rates", r"reduce interest rates",
         ],
         "bearish": [
             r"rate hike", r"hike rates", r"hawkish", r"higher yields", r"inflation spike",
-            r"sticky inflation", r"no rate cut",
+            r"sticky inflation", r"\bno (fed )?rate cuts?\b",
             # Synonym coverage: real Polymarket questions phrase hikes as "increase interest
             # rates" / "raise rates" rather than the literal "rate hike".
             r"increase interest rates", r"raise rates", r"rate increase", r"increase rates",

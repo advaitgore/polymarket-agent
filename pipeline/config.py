@@ -62,8 +62,16 @@ CRYPTO_TREND_UNDERLYING = {"IBIT": "BTC-USD", "ETHA": "ETH-USD", "MSTR": "BTC-US
 
 # Themes that may not OPEN new trades. Signals are still detected and logged, and
 # already-open positions still exit normally (SL/TP/trailing/resolution/time).
-# defense_geopolitics paused 2026-11-28: its signals were anti-predictive (diagnostic §3).
-PAUSED_THEMES = {"defense_geopolitics"}
+# 2026-11-28: crypto-only. defense_geopolitics signals were anti-predictive (diagnostic §3);
+# energy_geopolitics, global_macro and us_politics_macro showed no predictive power (§6d,
+# §6e); tech_ai signals are all neutral. Remove a theme from this set to re-enable it.
+PAUSED_THEMES = {
+    "defense_geopolitics",
+    "energy_geopolitics",
+    "global_macro",
+    "us_politics_macro",
+    "tech_ai",
+}
 
 # ── Simulated trade execution (no broker) ────────────────────────────────────
 # All trades are local simulations.  No network connection to any broker.
