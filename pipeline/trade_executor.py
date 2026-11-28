@@ -66,6 +66,7 @@ from config import (
     MARKET_SIGNAL_COOLDOWN_HOURS, SYMBOL_REENTRY_COOLDOWN_HOURS,
     FACTOR_BUCKETS,
     CRYPTO_TREND_FILTER_ENABLED, CRYPTO_TREND_LOOKBACK_DAYS, CRYPTO_TREND_UNDERLYING,
+    CRYPTO_TREND_EXIT_ENABLED, THEMES_WITHOUT_TP, RESOLUTION_EXIT_SKIP_THEMES,
     PAUSED_THEMES,
     ATR_LOOKBACK_DAYS, ATR_MULTIPLIER,
     MIN_HOLD_MARKET_HOURS,
@@ -1206,13 +1207,14 @@ def update_mark_prices():
             df.loc[idx, "stop_loss"] = new_sl
 
         # ── Event-expiry (resolution) exit — highest priority ─────────────
+        theme = str(row.get("theme", ""))
         close_reason = None
-        if res_conn is not None and check_resolution_exit(res_conn, market_id, trade_id):
+        if (res_conn is not None and theme not in RESOLUTION_EXIT_SKIP_THEMES
+                and check_resolution_exit(res_conn, market_id, trade_id)):
             close_reason = "RESOLUTION_EXIT"
 
         # ── Close trigger checks (SL / TP / TIME_EXIT) ────────────────────
         if close_reason is None:
-            theme = str(row.get("theme", ""))
             close_reason = _check_close_triggers(
                 side=side,
                 mark=mark,
@@ -1223,7 +1225,16 @@ def update_mark_prices():
                 now_utc=datetime.now(timezone.utc),
                 min_hold_hours=MIN_HOLD_MARKET_HOURS,
                 max_hold_days=_max_hold_days_for_theme(theme),
+                use_tp=theme not in THEMES_WITHOUT_TP,
             )
+
+        # ── Crypto trend exit: the 28-day trend flipped against the position ──
+        if close_reason is None and CRYPTO_TREND_EXIT_ENABLED and theme == "crypto_major":
+            trend = crypto_trend_sign(symbol)
+            if trend is not None and trend == -int(side_mult):
+                logger.info("Trend exit %s [%s]: %dd trend now %s, against the position",
+                            symbol, trade_id, CRYPTO_TREND_LOOKBACK_DAYS, "up" if trend > 0 else "down")
+                close_reason = "TREND_EXIT"
 
         if close_reason:
             realized = upnl
@@ -1329,6 +1340,7 @@ def _check_close_triggers(
     now_utc: datetime,
     min_hold_hours: float,
     max_hold_days: int = MAX_HOLD_TRADING_DAYS,
+    use_tp: bool = True,
 ) -> Optional[str]:
     """
     Return the close reason string if any trigger fires, else None.
@@ -1362,7 +1374,7 @@ def _check_close_triggers(
                     )
                     return None
                 return "SL_HIT"
-            if mark >= tp:
+            if use_tp and mark >= tp:
                 return "TP_HIT"
         else:  # SELL
             if mark >= sl:
@@ -1378,7 +1390,7 @@ def _check_close_triggers(
                     )
                     return None
                 return "SL_HIT"
-            if mark <= tp:
+            if use_tp and mark <= tp:
                 return "TP_HIT"
     return None
 

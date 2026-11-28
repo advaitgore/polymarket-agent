@@ -60,6 +60,17 @@ CRYPTO_TREND_FILTER_ENABLED = True
 CRYPTO_TREND_LOOKBACK_DAYS  = 28
 CRYPTO_TREND_UNDERLYING = {"IBIT": "BTC-USD", "ETHA": "ETH-USD", "MSTR": "BTC-USD"}
 
+# Crypto exit "D" (diagnostic §6f-5): stay in while the 28-day trend agrees.
+#   - TREND_EXIT: close an open crypto position once the coin's 28-day trend flips against
+#     it (no data -> no exit; the stop still protects the position).
+#   - No take-profit for these themes: the TP price is still stored (the trailing stop is
+#     measured against it) but reaching it no longer closes the trade - the trail does.
+#   - No Polymarket resolution exit for these themes (it closed winners when the thesis
+#     got stronger); exits are SL / trailing stop / TREND_EXIT / 20-day TIME_EXIT.
+CRYPTO_TREND_EXIT_ENABLED   = True
+THEMES_WITHOUT_TP           = {"crypto_major"}
+RESOLUTION_EXIT_SKIP_THEMES = {"crypto_major"}
+
 # Themes that may not OPEN new trades. Signals are still detected and logged, and
 # already-open positions still exit normally (SL/TP/trailing/resolution/time).
 # 2026-11-28: crypto-only. defense_geopolitics signals were anti-predictive (diagnostic §3);
@@ -112,7 +123,8 @@ MAX_EXPOSURE_PCT        = 0.30  # kept for legacy reference, not used for gating
 MAX_HOLD_TRADING_DAYS   = 10          # legacy alias / global fallback
 DEFAULT_MAX_HOLD_TRADING_DAYS = 10
 THEME_MAX_HOLD_TRADING_DAYS = {
-    "crypto_major":        5,
+    # 20 (was 5) since 2026-11-28: exit "D" - ride the 28-day trend (diagnostic §6f-5).
+    "crypto_major":        20,
     "tech_ai":             6,
     "defense_geopolitics": 12,
     "us_politics_macro":   8,
