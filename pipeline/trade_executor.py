@@ -65,6 +65,8 @@ from config import (
     MAX_OPEN_POSITIONS, MAX_HOLD_TRADING_DAYS, DEFAULT_SL_FRACTION,
     MARKET_SIGNAL_COOLDOWN_HOURS, SYMBOL_REENTRY_COOLDOWN_HOURS,
     FACTOR_BUCKETS,
+    CRYPTO_TREND_FILTER_ENABLED, CRYPTO_TREND_LOOKBACK_DAYS, CRYPTO_TREND_UNDERLYING,
+    PAUSED_THEMES,
     ATR_LOOKBACK_DAYS, ATR_MULTIPLIER,
     MIN_HOLD_MARKET_HOURS,
     VOL_GATE_ENABLED, VOL_GATE_MULTIPLIER,
@@ -376,6 +378,24 @@ def _get_daily_closes(symbol: str, lookback_days: int) -> Optional[List[float]]:
     except Exception as e:
         logger.warning(f"ATR daily close fetch failed for {symbol}: {e}")
         return None
+
+
+def crypto_trend_sign(symbol: str) -> Optional[int]:
+    """
+    Direction of the underlying coin's trailing CRYPTO_TREND_LOOKBACK_DAYS return,
+    measured on the last COMPLETED daily close (today's partial bar is ignored).
+    Returns +1 (up), -1 (down), or None if the data is unavailable or flat.
+    """
+    underlying = CRYPTO_TREND_UNDERLYING.get(symbol.upper())
+    if not underlying:
+        return None
+    closes = _get_daily_closes(underlying, CRYPTO_TREND_LOOKBACK_DAYS + 2)  # newest first
+    if not closes or len(closes) < CRYPTO_TREND_LOOKBACK_DAYS + 2:
+        return None
+    last_complete, base = closes[1], closes[1 + CRYPTO_TREND_LOOKBACK_DAYS]
+    if base <= 0 or last_complete == base:
+        return None
+    return 1 if last_complete > base else -1
 
 
 def compute_atr_stop_distance(symbol: str, entry_price: float) -> float:
@@ -715,6 +735,7 @@ def select_best_signal(signals: List[Dict]) -> Optional[Dict]:
         return None
 
     vol_ratio_cache: Dict[str, float] = {}
+    trend_cache: Dict[str, Optional[int]] = {}
 
     for sig in tradable:
         symbol = sig["correlated_instrument"]
@@ -728,6 +749,27 @@ def select_best_signal(signals: List[Dict]) -> Optional[Dict]:
         if outcome_sentiment == "neutral":
             logger.info("Skip %s [%s]: outcome sentiment neutral", symbol, side)
             continue
+
+        # ── paused themes: no new entries (open positions still exit normally) ──
+        if sig.get("theme") in PAUSED_THEMES:
+            logger.info("Skip %s [%s]: theme '%s' paused for new entries",
+                        symbol, side, sig.get("theme"))
+            continue
+
+        # ── crypto trend filter: trade only with the coin's 28-day trend ──
+        if CRYPTO_TREND_FILTER_ENABLED and sig.get("theme") == "crypto_major":
+            trend = trend_cache.get(symbol)
+            if symbol not in trend_cache:
+                trend = crypto_trend_sign(symbol)
+                trend_cache[symbol] = trend
+            if trend is None:
+                logger.info("Skip %s [%s]: crypto trend filter - no %dd trend data (fail closed)",
+                            symbol, side, CRYPTO_TREND_LOOKBACK_DAYS)
+                continue
+            if (side == "BUY" and trend < 0) or (side == "SELL" and trend > 0):
+                logger.info("Skip %s [%s]: crypto trend filter - against %dd trend (%s)",
+                            symbol, side, CRYPTO_TREND_LOOKBACK_DAYS, "up" if trend > 0 else "down")
+                continue
 
         # ── energy_geopolitics theme gate ────────────────────────────────
         if sig.get("theme") == "energy_geopolitics":

@@ -52,6 +52,19 @@ FACTOR_BUCKETS = {
   "rates":        ["TLT", "IEF", "GLD"],
 }
 
+# Crypto trend filter (diagnostic 2026-11-28, reports/diagnostic-2026-11-28.md §6f-3):
+# only OPEN a crypto_major trade in the direction of the underlying coin's trailing
+# 28-day return, measured on the last completed daily close. Long when the coin is up
+# over 28 days, short when it is down. Fails closed: no trend data -> no crypto entry.
+CRYPTO_TREND_FILTER_ENABLED = True
+CRYPTO_TREND_LOOKBACK_DAYS  = 28
+CRYPTO_TREND_UNDERLYING = {"IBIT": "BTC-USD", "ETHA": "ETH-USD", "MSTR": "BTC-USD"}
+
+# Themes that may not OPEN new trades. Signals are still detected and logged, and
+# already-open positions still exit normally (SL/TP/trailing/resolution/time).
+# defense_geopolitics paused 2026-11-28: its signals were anti-predictive (diagnostic §3).
+PAUSED_THEMES = {"defense_geopolitics"}
+
 # ── Simulated trade execution (no broker) ────────────────────────────────────
 # All trades are local simulations.  No network connection to any broker.
 # Fills use the most recent price from markets.db (outcomes.current_price).
