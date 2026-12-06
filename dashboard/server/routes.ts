@@ -6,9 +6,10 @@ import { parse } from "csv-parse/sync";
 import type {
   MarketWithOutcomes, Signal, Trade, PricePoint, DashboardStats
 } from "@shared/schema";
+import { registerInsightRoutes } from "./insights";
 
 const PROJECT_ROOT = path.resolve(process.cwd(), "..");
-const PIPELINE_DIR = path.resolve(PROJECT_ROOT, "pipeline");
+const PIPELINE_DIR = process.env.PIPELINE_DIR || path.resolve(PROJECT_ROOT, "pipeline");
 const DB_PATH = path.resolve(PIPELINE_DIR, "data", "markets.db");
 const SIGNALS_CSV = path.resolve(PIPELINE_DIR, "data", "signals.csv");
 const TRADES_CSV = path.resolve(PIPELINE_DIR, "data", "trades.csv");
@@ -35,6 +36,7 @@ function withDb<T>(fn: (db: Database.Database) => T): T | null {
 }
 
 export function registerRoutes(server: any, app: Express) {
+  registerInsightRoutes(app);
 
   // ── GET /api/stats ──────────────────────────────────────────────────────────
   app.get("/api/stats", (_req, res) => {

@@ -75,6 +75,14 @@ export default {
           foreground: "hsl(var(--sidebar-accent-foreground) / <alpha-value>)",
           border: "var(--sidebar-accent-border)"
         },
+        // Redesign palette (night chart): see docs/superpowers/specs/2026-12-05-dashboard-redesign-design.md
+        night: "#141A26",
+        panel: { DEFAULT: "#1B2333", raised: "#212B3D" },
+        rule: "#2B3547",
+        ink: { DEFAULT: "#E8ECF3", muted: "#8D98AD", faint: "#5C6880" },
+        gain: { DEFAULT: "#4CC38A", soft: "rgba(76,195,138,0.14)" },
+        loss: { DEFAULT: "#F2706B", soft: "rgba(242,112,107,0.14)" },
+        lock: { DEFAULT: "#E9B949", soft: "rgba(233,185,73,0.16)" },
         status: {
           online: "rgb(34 197 94)",
           away: "rgb(245 158 11)",

@@ -2,125 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Palette and type: docs/superpowers/specs/2026-12-05-dashboard-redesign-design.md
+   Night-navy base, quiet panels, gain/loss for money, amber for the stop / locked-in profit. */
 @layer base {
   :root {
-    /* Trading dashboard palette — true monochrome (zero-chroma grayscale). */
-    --background: 0 0% 7%;
-    --foreground: 0 0% 95%;
-
-    --card: 0 0% 11%;
-    --card-foreground: 0 0% 95%;
-
-    --popover: 0 0% 14%;
-    --popover-foreground: 0 0% 95%;
-
-    --primary: 0 0% 95%;
-    --primary-foreground: 0 0% 9%;
-
-    --secondary: 0 0% 18%;
-    --secondary-foreground: 0 0% 78%;
-
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 58%;
-
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 95%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 60%;
-
-    --radius: 0.5rem;
-
-    /* Custom semantic tokens — grayscale by default; gain/loss remain the
-       only intentional color, since red/green carry P&L meaning that a
-       monochrome palette should not remove. */
-    --color-gain: #34d399;
-    --color-loss: #f87171;
-    --color-neutral: #9ca3af;
-    --color-edge: #d4d4d4;
-    --color-explained: #34d399;
-    --color-unexplained: #d4d4d4;
-  }
-
-  .dark {
-    --background: 0 0% 7%;
-    --foreground: 0 0% 95%;
-    --card: 0 0% 11%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 14%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 0 0% 95%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 18%;
-    --secondary-foreground: 0 0% 78%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 58%;
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 95%;
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 20%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 60%;
+    --background: 220 31% 11%;      /* #141A26 */
+    --foreground: 218 31% 93%;      /* #E8ECF3 */
+    --card: 221 31% 15%;            /* #1B2333 */
+    --card-foreground: 218 31% 93%;
+    --popover: 220 30% 18%;
+    --popover-foreground: 218 31% 93%;
+    --primary: 218 31% 93%;
+    --primary-foreground: 220 31% 11%;
+    --secondary: 220 26% 19%;
+    --secondary-foreground: 218 31% 93%;
+    --muted: 220 26% 19%;
+    --muted-foreground: 219 16% 61%; /* #8D98AD */
+    --accent: 220 26% 22%;
+    --accent-foreground: 218 31% 93%;
+    --destructive: 2 84% 68%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 25% 22%;          /* #2B3547 */
+    --input: 218 25% 22%;
+    --ring: 42 79% 60%;
+    --radius: 0.75rem;
+    --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   }
 }
 
 @layer base {
   * { @apply border-border; }
-
-  html, body { height: 100%; overflow: hidden; margin: 0; }
-
+  html, body { height: 100%; margin: 0; }
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-background text-foreground font-sans;
     -webkit-font-smoothing: antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "tnum" 1;
   }
-
-  #root { height: 100%; }
+  #root { min-height: 100%; }
+  :focus-visible { outline: 2px solid #E9B949; outline-offset: 2px; border-radius: 6px; }
 }
 
-/* ── Numeric monospace for data ─────────────────────────────────────────── */
-.tabular { font-family: 'Inter', system-ui, sans-serif; font-variant-numeric: tabular-nums lining-nums; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
 
-/* ── Scrollbar ──────────────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: hsl(0 0% 25%); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: hsl(0 0% 35%); }
+::-webkit-scrollbar-thumb { background: #2B3547; border-radius: 4px; }
 
-/* ── Glow effects ────────────────────────────────────────────────────────── */
-.glow-cyan { box-shadow: 0 0 20px rgba(255, 255, 255, 0.08); }
-.glow-green { box-shadow: 0 0 20px rgba(52, 211, 153, 0.15); }
-.glow-amber { box-shadow: 0 0 20px rgba(255, 255, 255, 0.08); }
+/* The one motion moment: the price marker on the trade ladder settles into place on load. */
+@keyframes settle { from { translate: -12px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+.ladder-marker { animation: settle 700ms cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .ladder-marker { animation: none; } }
 
-/* ── Pulse animation for live indicator ─────────────────────────────────── */
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
-}
-.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+.data-table thead th { position: sticky; top: 0; z-index: 1; background: #1B2333; }
+.data-table tbody tr:hover { background: #212B3D; }
 
-/* ── Table row hover ─────────────────────────────────────────────────────── */
-.data-table tbody tr:hover { background: hsl(0 0% 14%); }
-.data-table th { position: sticky; top: 0; z-index: 1; background: hsl(0 0% 11%); }
-
-/* ── Number count-up animation ───────────────────────────────────────────── */
-@keyframes count-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.count-in { animation: count-in 0.4s ease forwards; }
-
-/* ── Chart area gradient fill ────────────────────────────────────────────── */
-.recharts-area-area { opacity: 0.15; }
-
-/* ── Badge variants ──────────────────────────────────────────────────────── */
-.badge-edge { background: rgba(255, 255, 255, 0.06); color: #e5e5e5; border: 1px solid rgba(255, 255, 255, 0.22); font-weight: 600; }
-.badge-explained { background: rgba(52, 211, 153, 0.12); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.25); }
-.badge-buy { background: rgba(52, 211, 153, 0.12); color: #34d399; }
-.badge-sell { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
