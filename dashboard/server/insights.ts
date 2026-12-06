@@ -140,9 +140,10 @@ function inRunWindow(d = new Date()) {
   return !["Sat", "Sun"].includes(wd) && mins >= 9 * 60 + 30 && mins < 16 * 60;
 }
 function nextRunStart(d = new Date()): string {
+  const q = 15 * 60_000;
+  const first = Math.ceil(d.getTime() / q) * q; // runs start on quarter-hours (09:30 ET)
   for (let i = 0; i < 8 * 24 * 4; i++) {
-    const t = new Date(d.getTime() + i * 15 * 60_000);
-    t.setUTCSeconds(0, 0);
+    const t = new Date(first + i * q);
     if (inRunWindow(t)) return t.toISOString();
   }
   return "";
