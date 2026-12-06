@@ -2,7 +2,7 @@
   "_meta": {
     "description": "Dynamic weight table for theme-ticker mappings. Managed by adaptive_mapper.py. Higher weight = preferred primary ticker for that theme. Weights start at 1.0 (equal) and are adjusted based on realized P&L outcomes from trades.csv. Weights are normalized per theme before selection. Never drop below MIN_WEIGHT (0.1) or exceed MAX_WEIGHT (5.0).",
     "version": "1.0",
-    "last_updated": "2026-11-30T14:30:27.533353+00:00",
+    "last_updated": "2026-12-04T14:30:18.724696+00:00",
     "cycles_since_last_adapt": 0,
     "adapt_every_n_cycles": 48,
     "min_weight": 0.1,
@@ -14,7 +14,7 @@
       "LMT": 0.087,
       "NOC": 1.0,
       "RTX": 0.0001,
-      "ITA": 0.243
+      "ITA": 0.1389
     },
     "tech_ai": {
       "QQQ": 1.0,
@@ -40,250 +40,6 @@
     }
   },
   "performance_log": [
-    {
-      "timestamp": "2026-07-14T13:30:19.071743+00:00",
-      "n_adjustments": 4,
-      "stats_by_theme_ticker": {
-        "tech_ai/QQQ": {
-          "pnl": 40.7473,
-          "closed_trades": 1
-        },
-        "crypto_major/ETHA": {
-          "pnl": 1.385,
-          "closed_trades": 1
-        },
-        "energy_geopolitics/XLE": {
-          "pnl": -33.6242,
-          "closed_trades": 4
-        },
-        "crypto_major/IBIT": {
-          "pnl": 9.5464,
-          "closed_trades": 1
-        },
-        "us_politics_macro/SPY": {
-          "pnl": 38.5672,
-          "closed_trades": 1
-        },
-        "defense_geopolitics/LMT": {
-          "pnl": -2.2283,
-          "closed_trades": 3
-        },
-        "global_macro/TLT": {
-          "pnl": -17.3561,
-          "closed_trades": 5
-        },
-        "tech_ai/GOOGL": {
-          "pnl": 7.6664,
-          "closed_trades": 1
-        },
-        "defense_geopolitics/NOC": {
-          "pnl": 27.9914,
-          "closed_trades": 3
-        }
-      },
-      "pnl_by_theme_ticker": {
-        "tech_ai/QQQ": 40.7473,
-        "crypto_major/ETHA": 1.385,
-        "energy_geopolitics/XLE": -33.6242,
-        "crypto_major/IBIT": 9.5464,
-        "us_politics_macro/SPY": 38.5672,
-        "defense_geopolitics/LMT": -2.2283,
-        "global_macro/TLT": -17.3561,
-        "tech_ai/GOOGL": 7.6664,
-        "defense_geopolitics/NOC": 27.9914
-      },
-      "top_tickers_after": {
-        "defense_geopolitics": "NOC",
-        "tech_ai": "QQQ",
-        "us_politics_macro": "SPY",
-        "crypto_major": "ETHA",
-        "energy_geopolitics": "XLE",
-        "global_macro": "TLT"
-      }
-    },
-    {
-      "timestamp": "2026-07-15T13:30:15.041435+00:00",
-      "n_adjustments": 4,
-      "stats_by_theme_ticker": {
-        "tech_ai/QQQ": {
-          "pnl": 40.7473,
-          "closed_trades": 1
-        },
-        "crypto_major/ETHA": {
-          "pnl": 1.385,
-          "closed_trades": 1
-        },
-        "energy_geopolitics/XLE": {
-          "pnl": -33.6242,
-          "closed_trades": 4
-        },
-        "crypto_major/IBIT": {
-          "pnl": 9.5464,
-          "closed_trades": 1
-        },
-        "us_politics_macro/SPY": {
-          "pnl": 38.5672,
-          "closed_trades": 1
-        },
-        "defense_geopolitics/LMT": {
-          "pnl": -2.2283,
-          "closed_trades": 3
-        },
-        "global_macro/TLT": {
-          "pnl": -17.3561,
-          "closed_trades": 5
-        },
-        "tech_ai/GOOGL": {
-          "pnl": 7.6664,
-          "closed_trades": 1
-        },
-        "defense_geopolitics/NOC": {
-          "pnl": 27.9914,
-          "closed_trades": 3
-        }
-      },
-      "pnl_by_theme_ticker": {
-        "tech_ai/QQQ": 40.7473,
-        "crypto_major/ETHA": 1.385,
-        "energy_geopolitics/XLE": -33.6242,
-        "crypto_major/IBIT": 9.5464,
-        "us_politics_macro/SPY": 38.5672,
-        "defense_geopolitics/LMT": -2.2283,
-        "global_macro/TLT": -17.3561,
-        "tech_ai/GOOGL": 7.6664,
-        "defense_geopolitics/NOC": 27.9914
-      },
-      "top_tickers_after": {
-        "defense_geopolitics": "NOC",
-        "tech_ai": "QQQ",
-        "us_politics_macro": "SPY",
-        "crypto_major": "ETHA",
-        "energy_geopolitics": "XLE",
-        "global_macro": "TLT"
-      }
-    },
-    {
-      "timestamp": "2026-07-16T13:30:18.799729+00:00",
-      "n_adjustments": 4,
-      "stats_by_theme_ticker": {
-        "tech_ai/QQQ": {
-          "pnl": 40.7473,
-          "closed_trades": 1
-        },
-        "crypto_major/ETHA": {
-          "pnl": 1.385,
-          "closed_trades": 1
-        },
-        "energy_geopolitics/XLE": {
-          "pnl": -33.6242,
-          "closed_trades": 4
-        },
-        "crypto_major/IBIT": {
-          "pnl": 9.5464,
-          "closed_trades": 1
-        },
-        "us_politics_macro/SPY": {
-          "pnl": 38.5672,
-          "closed_trades": 1
-        },
-        "defense_geopolitics/LMT": {
-          "pnl": -2.2283,
-          "closed_trades": 3
-        },
-        "global_macro/TLT": {
-          "pnl": -17.3561,
-          "closed_trades": 5
-        },
-        "tech_ai/GOOGL": {
-          "pnl": 7.6664,
-          "closed_trades": 1
-        },
-        "defense_geopolitics/NOC": {
-          "pnl": 27.9914,
-          "closed_trades": 3
-        }
-      },
-      "pnl_by_theme_ticker": {
-        "tech_ai/QQQ": 40.7473,
-        "crypto_major/ETHA": 1.385,
-        "energy_geopolitics/XLE": -33.6242,
-        "crypto_major/IBIT": 9.5464,
-        "us_politics_macro/SPY": 38.5672,
-        "defense_geopolitics/LMT": -2.2283,
-        "global_macro/TLT": -17.3561,
-        "tech_ai/GOOGL": 7.6664,
-        "defense_geopolitics/NOC": 27.9914
-      },
-      "top_tickers_after": {
-        "defense_geopolitics": "NOC",
-        "tech_ai": "QQQ",
-        "us_politics_macro": "SPY",
-        "crypto_major": "ETHA",
-        "energy_geopolitics": "XLE",
-        "global_macro": "TLT"
-      }
-    },
-    {
-      "timestamp": "2026-07-17T13:30:19.756069+00:00",
-      "n_adjustments": 4,
-      "stats_by_theme_ticker": {
-        "tech_ai/QQQ": {
-          "pnl": 40.7473,
-          "closed_trades": 1
-        },
-        "crypto_major/ETHA": {
-          "pnl": 1.385,
-          "closed_trades": 1
-        },
-        "energy_geopolitics/XLE": {
-          "pnl": -33.6242,
-          "closed_trades": 4
-        },
-        "crypto_major/IBIT": {
-          "pnl": 9.5464,
-          "closed_trades": 1
-        },
-        "us_politics_macro/SPY": {
-          "pnl": 38.5672,
-          "closed_trades": 1
-        },
-        "defense_geopolitics/LMT": {
-          "pnl": -2.2283,
-          "closed_trades": 3
-        },
-        "global_macro/TLT": {
-          "pnl": -17.3561,
-          "closed_trades": 5
-        },
-        "tech_ai/GOOGL": {
-          "pnl": 7.6664,
-          "closed_trades": 1
-        },
-        "defense_geopolitics/NOC": {
-          "pnl": 27.9914,
-          "closed_trades": 3
-        }
-      },
-      "pnl_by_theme_ticker": {
-        "tech_ai/QQQ": 40.7473,
-        "crypto_major/ETHA": 1.385,
-        "energy_geopolitics/XLE": -33.6242,
-        "crypto_major/IBIT": 9.5464,
-        "us_politics_macro/SPY": 38.5672,
-        "defense_geopolitics/LMT": -2.2283,
-        "global_macro/TLT": -17.3561,
-        "tech_ai/GOOGL": 7.6664,
-        "defense_geopolitics/NOC": 27.9914
-      },
-      "top_tickers_after": {
-        "defense_geopolitics": "NOC",
-        "tech_ai": "QQQ",
-        "us_politics_macro": "SPY",
-        "crypto_major": "ETHA",
-        "energy_geopolitics": "XLE",
-        "global_macro": "TLT"
-      }
-    },
     {
       "timestamp": "2026-07-20T13:30:20.008387+00:00",
       "n_adjustments": 4,
@@ -6112,6 +5868,270 @@
     },
     {
       "timestamp": "2026-11-30T14:30:27.533353+00:00",
+      "n_adjustments": 7,
+      "stats_by_theme_ticker": {
+        "tech_ai/QQQ": {
+          "pnl": 40.7473,
+          "closed_trades": 1
+        },
+        "crypto_major/ETHA": {
+          "pnl": 6.3726,
+          "closed_trades": 7
+        },
+        "energy_geopolitics/XLE": {
+          "pnl": -33.6242,
+          "closed_trades": 4
+        },
+        "crypto_major/IBIT": {
+          "pnl": 50.6042,
+          "closed_trades": 13
+        },
+        "us_politics_macro/SPY": {
+          "pnl": 34.0352,
+          "closed_trades": 5
+        },
+        "defense_geopolitics/LMT": {
+          "pnl": -2.2283,
+          "closed_trades": 3
+        },
+        "global_macro/TLT": {
+          "pnl": -17.3561,
+          "closed_trades": 5
+        },
+        "tech_ai/GOOGL": {
+          "pnl": 7.6664,
+          "closed_trades": 1
+        },
+        "defense_geopolitics/NOC": {
+          "pnl": 34.967,
+          "closed_trades": 12
+        },
+        "defense_geopolitics/ITA": {
+          "pnl": -24.0272,
+          "closed_trades": 1
+        }
+      },
+      "pnl_by_theme_ticker": {
+        "tech_ai/QQQ": 40.7473,
+        "crypto_major/ETHA": 6.3726,
+        "energy_geopolitics/XLE": -33.6242,
+        "crypto_major/IBIT": 50.6042,
+        "us_politics_macro/SPY": 34.0352,
+        "defense_geopolitics/LMT": -2.2283,
+        "global_macro/TLT": -17.3561,
+        "tech_ai/GOOGL": 7.6664,
+        "defense_geopolitics/NOC": 34.967,
+        "defense_geopolitics/ITA": -24.0272
+      },
+      "top_tickers_after": {
+        "defense_geopolitics": "NOC",
+        "tech_ai": "QQQ",
+        "us_politics_macro": "SPY",
+        "crypto_major": "ETHA",
+        "energy_geopolitics": "XLE",
+        "global_macro": "TLT"
+      }
+    },
+    {
+      "timestamp": "2026-12-01T14:30:25.772348+00:00",
+      "n_adjustments": 7,
+      "stats_by_theme_ticker": {
+        "tech_ai/QQQ": {
+          "pnl": 40.7473,
+          "closed_trades": 1
+        },
+        "crypto_major/ETHA": {
+          "pnl": 6.3726,
+          "closed_trades": 7
+        },
+        "energy_geopolitics/XLE": {
+          "pnl": -33.6242,
+          "closed_trades": 4
+        },
+        "crypto_major/IBIT": {
+          "pnl": 50.6042,
+          "closed_trades": 13
+        },
+        "us_politics_macro/SPY": {
+          "pnl": 34.0352,
+          "closed_trades": 5
+        },
+        "defense_geopolitics/LMT": {
+          "pnl": -2.2283,
+          "closed_trades": 3
+        },
+        "global_macro/TLT": {
+          "pnl": -17.3561,
+          "closed_trades": 5
+        },
+        "tech_ai/GOOGL": {
+          "pnl": 7.6664,
+          "closed_trades": 1
+        },
+        "defense_geopolitics/NOC": {
+          "pnl": 34.967,
+          "closed_trades": 12
+        },
+        "defense_geopolitics/ITA": {
+          "pnl": -24.0272,
+          "closed_trades": 1
+        }
+      },
+      "pnl_by_theme_ticker": {
+        "tech_ai/QQQ": 40.7473,
+        "crypto_major/ETHA": 6.3726,
+        "energy_geopolitics/XLE": -33.6242,
+        "crypto_major/IBIT": 50.6042,
+        "us_politics_macro/SPY": 34.0352,
+        "defense_geopolitics/LMT": -2.2283,
+        "global_macro/TLT": -17.3561,
+        "tech_ai/GOOGL": 7.6664,
+        "defense_geopolitics/NOC": 34.967,
+        "defense_geopolitics/ITA": -24.0272
+      },
+      "top_tickers_after": {
+        "defense_geopolitics": "NOC",
+        "tech_ai": "QQQ",
+        "us_politics_macro": "SPY",
+        "crypto_major": "ETHA",
+        "energy_geopolitics": "XLE",
+        "global_macro": "TLT"
+      }
+    },
+    {
+      "timestamp": "2026-12-02T14:30:20.727048+00:00",
+      "n_adjustments": 7,
+      "stats_by_theme_ticker": {
+        "tech_ai/QQQ": {
+          "pnl": 40.7473,
+          "closed_trades": 1
+        },
+        "crypto_major/ETHA": {
+          "pnl": 6.3726,
+          "closed_trades": 7
+        },
+        "energy_geopolitics/XLE": {
+          "pnl": -33.6242,
+          "closed_trades": 4
+        },
+        "crypto_major/IBIT": {
+          "pnl": 50.6042,
+          "closed_trades": 13
+        },
+        "us_politics_macro/SPY": {
+          "pnl": 34.0352,
+          "closed_trades": 5
+        },
+        "defense_geopolitics/LMT": {
+          "pnl": -2.2283,
+          "closed_trades": 3
+        },
+        "global_macro/TLT": {
+          "pnl": -17.3561,
+          "closed_trades": 5
+        },
+        "tech_ai/GOOGL": {
+          "pnl": 7.6664,
+          "closed_trades": 1
+        },
+        "defense_geopolitics/NOC": {
+          "pnl": 34.967,
+          "closed_trades": 12
+        },
+        "defense_geopolitics/ITA": {
+          "pnl": -24.0272,
+          "closed_trades": 1
+        }
+      },
+      "pnl_by_theme_ticker": {
+        "tech_ai/QQQ": 40.7473,
+        "crypto_major/ETHA": 6.3726,
+        "energy_geopolitics/XLE": -33.6242,
+        "crypto_major/IBIT": 50.6042,
+        "us_politics_macro/SPY": 34.0352,
+        "defense_geopolitics/LMT": -2.2283,
+        "global_macro/TLT": -17.3561,
+        "tech_ai/GOOGL": 7.6664,
+        "defense_geopolitics/NOC": 34.967,
+        "defense_geopolitics/ITA": -24.0272
+      },
+      "top_tickers_after": {
+        "defense_geopolitics": "NOC",
+        "tech_ai": "QQQ",
+        "us_politics_macro": "SPY",
+        "crypto_major": "ETHA",
+        "energy_geopolitics": "XLE",
+        "global_macro": "TLT"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T14:30:24.244868+00:00",
+      "n_adjustments": 7,
+      "stats_by_theme_ticker": {
+        "tech_ai/QQQ": {
+          "pnl": 40.7473,
+          "closed_trades": 1
+        },
+        "crypto_major/ETHA": {
+          "pnl": 6.3726,
+          "closed_trades": 7
+        },
+        "energy_geopolitics/XLE": {
+          "pnl": -33.6242,
+          "closed_trades": 4
+        },
+        "crypto_major/IBIT": {
+          "pnl": 50.6042,
+          "closed_trades": 13
+        },
+        "us_politics_macro/SPY": {
+          "pnl": 34.0352,
+          "closed_trades": 5
+        },
+        "defense_geopolitics/LMT": {
+          "pnl": -2.2283,
+          "closed_trades": 3
+        },
+        "global_macro/TLT": {
+          "pnl": -17.3561,
+          "closed_trades": 5
+        },
+        "tech_ai/GOOGL": {
+          "pnl": 7.6664,
+          "closed_trades": 1
+        },
+        "defense_geopolitics/NOC": {
+          "pnl": 34.967,
+          "closed_trades": 12
+        },
+        "defense_geopolitics/ITA": {
+          "pnl": -24.0272,
+          "closed_trades": 1
+        }
+      },
+      "pnl_by_theme_ticker": {
+        "tech_ai/QQQ": 40.7473,
+        "crypto_major/ETHA": 6.3726,
+        "energy_geopolitics/XLE": -33.6242,
+        "crypto_major/IBIT": 50.6042,
+        "us_politics_macro/SPY": 34.0352,
+        "defense_geopolitics/LMT": -2.2283,
+        "global_macro/TLT": -17.3561,
+        "tech_ai/GOOGL": 7.6664,
+        "defense_geopolitics/NOC": 34.967,
+        "defense_geopolitics/ITA": -24.0272
+      },
+      "top_tickers_after": {
+        "defense_geopolitics": "NOC",
+        "tech_ai": "QQQ",
+        "us_politics_macro": "SPY",
+        "crypto_major": "ETHA",
+        "energy_geopolitics": "XLE",
+        "global_macro": "TLT"
+      }
+    },
+    {
+      "timestamp": "2026-12-04T14:30:18.724696+00:00",
       "n_adjustments": 7,
       "stats_by_theme_ticker": {
         "tech_ai/QQQ": {
