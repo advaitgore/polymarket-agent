@@ -265,7 +265,7 @@ function activity(): { events: Activity[]; last_cycle: string | null } {
 
 export function exitWords(reason: string): string {
   return ({
-    TREND_EXIT: "trend flipped", SL_HIT: "stop hit", TP_HIT: "take-profit hit",
+    TREND_EXIT: "trend flipped", SL_HIT: "stop hit", TRAIL_STOP: "trailing stop (profit locked)", TP_HIT: "take-profit hit",
     TIME_EXIT: "time limit reached", RESOLUTION_EXIT: "market resolved",
   } as Record<string, string>)[reason] || reason.toLowerCase().replace(/_/g, " ");
 }

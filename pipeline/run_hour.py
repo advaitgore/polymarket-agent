@@ -16,6 +16,8 @@ import logging
 from datetime import datetime
 import zoneinfo
 
+from market_calendar import is_trading_day, close_time
+
 ET = zoneinfo.ZoneInfo("America/New_York")
 PIPELINE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOG_FILE = os.path.join(PIPELINE_DIR, "logs", "system.log")
@@ -44,10 +46,11 @@ def now_et():
 
 def is_market_hours():
     dt = now_et()
-    if dt.weekday() >= 5:
+    if dt.weekday() >= 5 or not is_trading_day(dt):
         return False
+    close_h, close_m = close_time(dt)
     mins = dt.hour * 60 + dt.minute
-    return (MARKET_OPEN_H * 60 + MARKET_OPEN_M) <= mins < (MARKET_CLOSE_H * 60 + MARKET_CLOSE_M)
+    return (MARKET_OPEN_H * 60 + MARKET_OPEN_M) <= mins < (close_h * 60 + close_m)
 
 
 def run_one_cycle():

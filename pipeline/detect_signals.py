@@ -102,6 +102,21 @@ def is_non_tradable(question: str, non_tradable_patterns: Dict) -> Tuple[bool, s
 
     return False, ""
 
+# Keywords this short (after trimming) must match as a whole word, so "eth"
+# does not fire on "Hegseth" or "MegaETH" and "btc" not on "wbtc". Longer
+# keywords keep substring matching (plurals such as "drones" still match).
+SHORT_KEYWORD_MAX_LEN = 4
+
+
+def keyword_in(keyword: str, text_lower: str) -> bool:
+    kw = keyword.lower().strip()
+    if not kw:
+        return False
+    if len(kw) > SHORT_KEYWORD_MAX_LEN:
+        return kw in text_lower
+    return re.search(r"(?<![a-z0-9])" + re.escape(kw) + r"(?![a-z0-9])", text_lower) is not None
+
+
 # ── Theme scoring ─────────────────────────────────────────────────────────────
 
 def score_themes(question: str, themes: List[Dict]) -> List[Tuple[str, int, Dict]]:
@@ -114,7 +129,7 @@ def score_themes(question: str, themes: List[Dict]) -> List[Tuple[str, int, Dict
     for entry in themes:
         theme_id = entry.get("theme", "none")
         keywords = entry.get("keywords", [])
-        count = sum(1 for kw in keywords if kw.lower() in q)
+        count = sum(1 for kw in keywords if keyword_in(kw, q))
         if count > 0:
             scored.append((theme_id, count, entry))
     scored.sort(key=lambda x: x[1], reverse=True)
@@ -161,7 +176,7 @@ def company_specific_ticker(question: str) -> Optional[str]:
     """Return a single-name ticker if the question clearly names a specific company."""
     q = question.lower()
     for keyword, ticker in COMPANY_OVERRIDES.items():
-        if keyword in q:
+        if keyword_in(keyword, q):
             return ticker
     return None
 

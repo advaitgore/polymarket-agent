@@ -109,7 +109,7 @@ export function themeName(t: string) {
 }
 export function exitName(r: string) {
   return ({
-    TREND_EXIT: "Trend flipped", SL_HIT: "Stop hit", TP_HIT: "Take-profit",
+    TREND_EXIT: "Trend flipped", SL_HIT: "Stop hit", TRAIL_STOP: "Trailing stop", TP_HIT: "Take-profit",
     TIME_EXIT: "Time limit", RESOLUTION_EXIT: "Market resolved",
   } as Record<string, string>)[r] || r.toLowerCase().replace(/_/g, " ");
 }

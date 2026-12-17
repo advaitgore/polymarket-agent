@@ -35,6 +35,7 @@ from fetch_markets import run_fetch_cycle
 from detect_signals import run_signal_detection, append_signals_to_csv
 from trade_executor import select_best_signal, place_paper_trade, update_mark_prices
 from adaptive_mapper import run_adaptive_mapping
+from market_calendar import is_trading_day, close_time
 
 # ── Logging setup ──────────────────────────────────────────────────────────────
 os.makedirs(LOG_DIR, exist_ok=True)
@@ -70,10 +71,11 @@ def is_weekday(dt: datetime = None) -> bool:
 def is_market_hours(dt: datetime = None) -> bool:
     if dt is None:
         dt = now_et()
-    if not is_weekday(dt):
+    if not is_weekday(dt) or not is_trading_day(dt):
         return False
+    close_h, close_m = close_time(dt)
     open_mins  = MARKET_OPEN_H  * 60 + MARKET_OPEN_M
-    close_mins = MARKET_CLOSE_H * 60 + MARKET_CLOSE_M
+    close_mins = close_h * 60 + close_m
     return open_mins <= (dt.hour * 60 + dt.minute) < close_mins
 
 

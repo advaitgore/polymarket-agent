@@ -57,7 +57,7 @@ export function Trades({ trades, paused }: { trades: RichTrade[]; paused: string
                 <Td right className={`num font-medium ${t.pnl > 0 ? "text-gain" : t.pnl < 0 ? "text-loss" : "text-ink-muted"}`}>{money(t.pnl, { sign: true })}</Td>
                 <Td right className="num text-ink-muted">{rMult(t.r_multiple)}</Td>
                 <Td className="whitespace-nowrap">
-                  {t.status === "OPEN" ? <Tag tone="lock">Open</Tag> : <Tag tone={t.close_reason === "SL_HIT" ? "loss" : t.close_reason === "TP_HIT" ? "gain" : "plain"}>{exitName(t.close_reason)}</Tag>}
+                  {t.status === "OPEN" ? <Tag tone="lock">Open</Tag> : <Tag tone={t.close_reason === "SL_HIT" ? "loss" : (t.close_reason === "TP_HIT" || t.close_reason === "TRAIL_STOP") ? "gain" : "plain"}>{exitName(t.close_reason)}</Tag>}
                   {t.status === "CLOSED" && <span className="ml-2 text-xs text-ink-faint">{etDate(t.close_date)}</span>}
                 </Td>
               </tr>

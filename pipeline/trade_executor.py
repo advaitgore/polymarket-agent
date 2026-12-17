@@ -28,7 +28,8 @@ Design
 * Automatic position management (called every cycle during market hours)
   - Each open position is marked to the latest REAL stock price from Yahoo Finance.
   - Close triggers:
-      (a) mark_price <= stop_loss   → SL_HIT
+      (a) mark_price <= stop_loss   → SL_HIT (TRAIL_STOP if the stop had been
+          trailed to breakeven or better)
       (b) mark_price >= take_profit → TP_HIT   (inverted for SELL)
       (c) trading_days_open > MAX_HOLD_TRADING_DAYS → TIME_EXIT
   - On close: update row with realized_pnl, close_date, close_reason, status=CLOSED.
@@ -53,6 +54,8 @@ import json
 import urllib.request
 import urllib.error
 import time
+
+from market_calendar import is_trading_day
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Optional, Tuple
 
@@ -301,8 +304,8 @@ def total_open_notional() -> float:
 
 def trading_days_since(open_date_iso: str) -> int:
     """
-    Count Mon–Fri calendar days between open_date and today (UTC).
-    Does NOT consult a holiday calendar — weekdays only.
+    Count US market trading days between open_date and today (UTC),
+    skipping weekends and market holidays (market_calendar).
     """
     try:
         open_dt = datetime.fromisoformat(str(open_date_iso).replace("Z", "+00:00"))
@@ -311,7 +314,7 @@ def trading_days_since(open_date_iso: str) -> int:
         cursor  = open_dt.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
         end     = now.replace(hour=0, minute=0, second=0, microsecond=0)
         while cursor <= end:
-            if cursor.weekday() < 5:   # Mon=0 … Fri=4
+            if is_trading_day(cursor.date()):
                 count += 1
             cursor += timedelta(days=1)
         return count
@@ -1235,6 +1238,12 @@ def update_mark_prices():
                 logger.info("Trend exit %s [%s]: %dd trend now %s, against the position",
                             symbol, trade_id, CRYPTO_TREND_LOOKBACK_DAYS, "up" if trend > 0 else "down")
                 close_reason = "TREND_EXIT"
+
+        # A stop that had already been trailed to breakeven or better is a
+        # profit-locking exit, not a stop-out: label it TRAIL_STOP so reports
+        # don't count it alongside losing SL_HITs.
+        if close_reason == "SL_HIT" and sl is not None and (sl - entry) * side_mult >= 0:
+            close_reason = "TRAIL_STOP"
 
         if close_reason:
             realized = upnl
